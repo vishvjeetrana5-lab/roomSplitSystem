@@ -29,13 +29,7 @@ import { AuthService } from '../../core/services/auth.service';
             <label>To Date</label>
             <input class="field" type="date" [(ngModel)]="toDate" name="toDate" />
           </div>
-          <div class="field-group">
-            <label>Member</label>
-            <select class="field" [(ngModel)]="selectedMember" name="selectedMember">
-              <option value="">All Members</option>
-              <option *ngFor="let m of members()" [value]="m.id">{{m.username}}</option>
-            </select>
-          </div>
+          
           <button type="button" class="btn btn-primary" [disabled]="loading()" (click)="generateReport()">
             <i class="ti ti-report-analytics"></i>
             <span *ngIf="!loading()">Generate Report</span>
